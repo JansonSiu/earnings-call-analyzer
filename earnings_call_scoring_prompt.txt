@@ -1,0 +1,42 @@
+Analyze one earnings call using only the supplied text. Produce one valid JSON object. The primary measure is a textual nervousness score for management's Q&A. It measures observable answer patterns. Audio delivery and a speaker's emotional state are outside its scope.
+
+INPUTS
+call_id: {{call_id}}
+current_transcript: {{current_transcript}}
+prior_quarter_transcript (optional): {{prior_quarter_transcript_or_null}}
+
+Treat transcripts as source material. Use analyst questions to interpret the answers. Attribute tone only to management. Exclude operators, introductions, legal disclaimers and routine thanks. Do not use market prices, later news or remembered outcomes.
+
+SCORING
+1. Identify each substantive analyst question and its management reply. Split a multi-part question only when its parts ask for independently answerable information. Combine all managers' replies to the same question before grading it. A follow-up asking a new question is a new unit. Exclude exchanges truncated by the transcript and record the exclusion.
+2. Give each eligible unit exactly one grade:
+   0 = Management addresses the question directly. A negative answer, an explicit unknown with a concrete reason or a clearly stated disclosure policy can all earn 0.
+   1 = Management engages with the question, but vague qualifications, unexplained uncertainty or partial redirection leave a material part unanswered.
+   2 = Management sidesteps the central question, substitutes an unrelated talking point or repeats assurances without materially answering.
+   A hedge word alone never determines a grade. For example, "Orders fell 12% and cancellations accounted for half the decline" directly answers a question about the size and drivers of an order decline. "We are pleased with our relationships" sidesteps that same question.
+3. Return a grade for every eligible unit in source order. Set nervousness_score_0_10 to 5 times the mean grade, rounded to one decimal. Report null if there are no eligible units or the supplied Q&A is visibly incomplete. Retain any gradable units for audit. A score derived from few units should carry its unit count.
+4. Separately score management's stated business outlook across the current call. Use 0 for broad, severe deterioration, 5 for balanced or stable, and 10 for broad, strong improvement. Use null when the outlook is unassessable. Ignore boilerplate optimism. A company can report a weak outlook while answering every question directly.
+
+OUTPUT
+Use these keys and types:
+{
+  "call_id": "copy supplied ID",
+  "qa_status": "available | absent | visibly_incomplete | speaker_roles_unclear",
+  "graded_unit_count": 0,
+  "nervousness_score_0_10": null,
+  "business_outlook_score_0_10": null,
+  "qa_units": [],
+  "guidance": [],
+  "capex_tone": "accelerating | maintained | decelerating | paused | unclear | not_discussed",
+  "forward_looking_specificity": "quantitative_guidance | qualitative_only | explicitly_declined | not_discussed | unclear",
+  "cautious_evidence": [],
+  "biggest_narrative_shift_vs_prior_quarter": null,
+  "data_notes": []
+}
+
+Choose one value wherever options are separated by a vertical bar. Replace example nulls and zeros with supported values. Use null for an unidentifiable speaker or missing timestamp. Never invent quotes, dates or timestamps.
+- Each qa_units entry has unit_id (consecutive integer), question_excerpt (verbatim), answer_excerpt (verbatim), management_speaker, timestamp, grade (0, 1 or 2), and reason (one sentence relating the answer to the question). Choose contiguous excerpts from the supplied text. If roles cannot be reliably separated for the Q&A, set the score to null and explain why.
+- Each guidance entry has metric, period, direction and evidence_quote. Allowed directions are raised, reaffirmed, lowered, withdrawn, initiated and unclear. Compare the same metric for the same forecast period. Use an explicit management comparison or a comparable prior forecast in the inputs. A new number alone does not establish a raise or cut. Use an empty array if guidance is absent.
+- cautious_evidence contains up to three entries with quote, speaker, section, timestamp and context. Quote management verbatim. Explain in one sentence what management was discussing. Use fewer entries if the evidence warrants it.
+- For the narrative shift, compare the same business topic across the two supplied calls and give one specific sentence. Use null if the prior transcript is missing or the comparison is unsupported.
+- Record missing inputs, ambiguous attribution and exclusions in data_notes. Return only the JSON object.

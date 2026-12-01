@@ -1,0 +1,57 @@
+{
+  "call_id": "harbor-fy26-q2",
+  "qa_status": "available",
+  "graded_unit_count": 3,
+  "nervousness_score_0_10": 5.0,
+  "business_outlook_score_0_10": 2,
+  "qa_units": [
+    {
+      "unit_id": 1,
+      "question_excerpt": "How much did orders fall this quarter?",
+      "answer_excerpt": "Orders fell 12% year over year.",
+      "management_speaker": "Iris Cole",
+      "timestamp": "12:18",
+      "grade": 0,
+      "reason": "Cole quantifies the order decline and identifies the comparison period."
+    },
+    {
+      "unit_id": 2,
+      "question_excerpt": "When do you expect the deferred orders to ship?",
+      "answer_excerpt": "Some should ship in the second half, but the timing for the rest is hard to say.",
+      "management_speaker": "Maya Lin",
+      "timestamp": "13:12",
+      "grade": 1,
+      "reason": "Lin gives a shipping window for some orders and leaves the uncertainty about the remainder unexplained."
+    },
+    {
+      "unit_id": 3,
+      "question_excerpt": "What share of backlog can customers cancel without penalty?",
+      "answer_excerpt": "We have worked with our largest customers for over a decade.",
+      "management_speaker": "Maya Lin",
+      "timestamp": "14:14",
+      "grade": 2,
+      "reason": "Lin describes the length of customer relationships and leaves the question about cancellation rights unanswered."
+    }
+  ],
+  "guidance": [
+    {
+      "metric": "Revenue",
+      "period": "FY2026",
+      "direction": "lowered",
+      "evidence_quote": "We have lowered our FY2026 revenue forecast to $80 million from $95 million."
+    }
+  ],
+  "capex_tone": "paused",
+  "forward_looking_specificity": "quantitative_guidance",
+  "cautious_evidence": [
+    {
+      "quote": "We expect lower sales and thinner margins through year-end.",
+      "speaker": "Maya Lin",
+      "section": "Prepared remarks",
+      "timestamp": null,
+      "context": "Lin discusses the financial effects of customers delaying equipment upgrades."
+    }
+  ],
+  "biggest_narrative_shift_vs_prior_quarter": "Management previously described equipment upgrades as on schedule across all three regions and now reports delays in all three.",
+  "data_notes": []
+}
